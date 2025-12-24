@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #171717;
+  line-height: 1.6;
+}
+
+/* Global Typography */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Prevent text clipping */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Scroll-triggered animations */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite;
+}
+
+.animate-gradient {
+  background-size: 300% 300%;
+  animation: gradient 8s ease-in-out infinite;
+}
+
+/* Scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary-light));
+}
+
+@layer base {
+  :root {
+    /* Jean Darcel Cyprus Color Scheme */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+    
+    /* Primary - Teal/Turquoise (Medical/Spa feeling) */
+    --primary: 168 82% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 168 82% 25%;
+    --primary-light: 168 82% 40%;
+    
+    /* Secondary - Rose/Pink (Beauty/Cosmetic accent) */
+    --secondary: 320 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-dark: 320 60% 40%;
+    --secondary-light: 320 60% 60%;
+    
+    /* Gold - Premium feeling */
+    --gold: 43 90% 48%;
+    --gold-dark: 38 95% 35%;
+    --gold-light: 47 96% 60%;
+    
+    /* Neutral colors */
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 168 50% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 168 82% 32%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 92%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 94%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 168 82% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 168 82% 25%;
+    --primary-light: 168 82% 40%;
+    --secondary: 320 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-dark: 320 60% 40%;
+    --secondary-light: 320 60% 60%;
+    --muted: 0 0% 24%;
+    --muted-foreground: 0 0% 72%;
+    --accent: 168 50% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 77% 52%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 24%;
+    --input: 0 0% 24%;
+    --ring: 168 75% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
